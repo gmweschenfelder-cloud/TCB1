@@ -42,8 +42,8 @@ public class TelaGameOver extends JFrame {
         btnReiniciar.setBackground(Color.WHITE);
         btnReiniciar.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3, true));
         btnReiniciar.addActionListener(e -> {
-            dispose(); // Fecha o Game Over
-            new TelaJogo().setVisible(true); // Abre um jogo novo limpo!
+            dispose(); 
+            new TelaJogo().setVisible(true);
         });
         add(btnReiniciar, gbc);
     }

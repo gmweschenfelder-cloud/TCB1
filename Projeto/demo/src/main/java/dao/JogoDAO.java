@@ -97,4 +97,23 @@ public class JogoDAO {
         }
     }
 
+    public void resetarBanco() {
+        String Limpar = "DELETE FROM galinhas";
+        String ResetarJogador = "UPDATE jogador SET dinheiro = 100, ovos_totais = 0, fome_galinhas = 0, racao = 0 WHERE id = 1";
+
+        try (Connection conexao = Conexao.conectar()) {
+
+            try (PreparedStatement stmtGal = conexao.prepareStatement(Limpar)) {
+                stmtGal.executeUpdate();
+            }
+
+            try (PreparedStatement stmtJog = conexao.prepareStatement(ResetarJogador)) {
+                stmtJog.executeUpdate();
+            }
+
+        } catch (SQLException ex) {
+            System.out.println("Erro ao resetar banco de dados: " + ex.getMessage());
+        }
+    }
+
 }

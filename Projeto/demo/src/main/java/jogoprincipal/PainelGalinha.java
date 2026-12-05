@@ -32,9 +32,12 @@ public class PainelGalinha extends JPanel {
                 atualizarInformacoes();
             }
         });
+        coletarOvos.setBorder(BorderFactory.createLineBorder(Color.BLACK, 3, true));
+        coletarOvos.setBackground(Color.white);
+        coletarOvos.setFont(fonteInfo);
         painelDireita.add(ovoColocados);
         painelDireita.add(raca);
-        painelDireita.add(coletarOvos); 
+        painelDireita.add(coletarOvos);
         add(painelDireita, BorderLayout.EAST);
 
     }
@@ -49,11 +52,9 @@ public class PainelGalinha extends JPanel {
 
         IniciarProducaoOvos();
 
-
     }
 
-    
-     public void IniciarProducaoOvos() {
+    public void IniciarProducaoOvos() {
         tempo.addActionListener(e -> {
             if (Jogador.gameOver) {
                 tempo.stop();
@@ -63,11 +64,11 @@ public class PainelGalinha extends JPanel {
             Jogador.fomeGalinhas = Math.min(100, Jogador.fomeGalinhas + 2);
 
             if (Jogador.fomeGalinhas >= 100) {
-                Jogador.gameOver = true; 
+                Jogador.gameOver = true;
                 tempo.stop();
 
-                new JogoDAO().carregarJogo(); 
                 Jogador.resetarJogo();
+                new JogoDAO().resetarBanco();
 
                 Window janelaAtual = SwingUtilities.getWindowAncestor(this);
                 if (janelaAtual != null) {
@@ -83,10 +84,6 @@ public class PainelGalinha extends JPanel {
         });
         tempo.start();
     }
-
-
-
-    
 
     public void configurarPanel() {
 
